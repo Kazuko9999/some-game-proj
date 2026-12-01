@@ -10,14 +10,20 @@
 
 <body>
     <div class="header">
-        <div class="page-top"> <button class="header-button" id="top">back to Top</button></div>
-        <div class="leaderboard-pull"><button class="header-button" id="leaderboardBtn">Open leaderboards</button></div>
-        <div class="" style="background-color: #fff;"><button class="header-button" id="bottom">down to Bottom</button>
+        <div class="page-top"> <button class="header-button" id="top">BACK TO TOP</button></div>
+        <div class="leaderboard-pull"><button class="header-button" id="leaderboardBtn">OPEN LEADERBOARDS</button></div>
+        <div class="" style="background-color: #fff;"><button class="header-button" id="bottom">DOWN TO BOTTOM</button>
         </div>
     </div>
 
     <div class="main-shooter">
         <div class="combo-cont">Combo: <span id="combo">0</span> X </div>
+        <div class="combo-bar">
+            <div class="combo-progress"></div>
+        </div>
+
+
+        <div class="final-score">Your score: 0 </div>
         <div class="playing-area">
             <div class="target-out" style="background-color: #f00;">
                 <div class="target-mid" style="background-color: #000;">
@@ -40,7 +46,7 @@
         <div class="shoot-settings">
         </div>
         <div class="start-shooting">
-            <button onclick="startGame()">START</button>
+            <button onclick="startGame()" id="StartGame" >START</button>
         </div>
     </div>
 
@@ -74,10 +80,16 @@
         let targetBlack = document.querySelectorAll(".target-mid")
         let targetWhite = document.querySelectorAll(".target-inside")
         let score = 0
+        let scoreCont = document.querySelector(".final-score")
 
         let combo = 0
+        let comboInterval = 4000
+        let timer
+        let timerInterval
         let comboCont = document.getElementById("combo")
-
+        let comboRemainVis = document.querySelector(".combo-progress")
+        let hatralevo
+        let percent
 
         function clickDetect() {
             targetRed.forEach(element => element.addEventListener("click", clickTest))
@@ -87,16 +99,21 @@
         }
 
         function clickTest(event) {
-            //works cleaner
+
+            
+
             switch (event.currentTarget.style.backgroundColor) {
                 case "rgb(255, 255, 255)":
                     score++
+                     
                     break;
                 case "rgb(0, 0, 0)":
                     score++
+                    
                     break;
                 case "rgb(255, 0, 0)":
                     score++
+                     wombo()
                     break
 
                 default:
@@ -106,15 +123,12 @@
 
             if (event.currentTarget.innerHTML.includes('<div class="target-inside" style="background-color: #fff;" id="firstTargetff"></div>')) {
                 hit1()
-                WOMBO()
             }
             else if (event.currentTarget.innerHTML.includes('<div class="target-inside" style="background-color: #fff;" id="secondTargetff"></div>')) {
                 hit2()
-                WOMBO()
             }
             else if (event.currentTarget.innerHTML.includes('<div class="target-inside" style="background-color: #fff;" id="thirdTargetff"></div>')) {
                 hit3()
-                WOMBO()
             }
 
 
@@ -221,13 +235,50 @@
             // fadeinTargetReset()
         }
 
-        function WOMBO() { 
-        let comboTimeout = setTimeout(WOMBOreset, 4000)
-        }
-        function WOMBOreset() {
-            console.log("lejart az ido")
-            clearTimeout(WOMBO)
-        }
+        function wombo(){
+        combo ++
+        clearTimeout(timer)
+        clearInterval(timerInterval)
+        comboCont.innerHTML = combo
+        timer = setTimeout(startWombo,comboInterval)
+   
+        
+        endTime = Date.now()+ comboInterval
+        timerInterval = setInterval(()=>{
+            hatralevo = endTime - Date.now()
+            percent = (hatralevo / comboInterval) * 100
+            comboRemainVis.style.width = percent + "%"
+        
+            if (percent >= 75 ){
+                comboRemainVis.style.backgroundColor = "limegreen"
+            }
+            else if(percent >= 40){
+                comboRemainVis.style.backgroundColor = "#faa507"
+            }
+            else if( percent >= 3){
+                comboRemainVis.style.backgroundColor = "#df2d02"          
+            }
+        
+        },50)
+
+
+
+
+      }
+        function startWombo(){
+        combo = 0
+        comboCont.innerHTML = combo
+        scoreCont.innerHTML = 'Your score: ' + score
+        target1.style.display = "none"
+        target2.style.display = "none"
+        target3.style.display = "none"
+        clearInterval(timerInterval)
+        comboRemainVis.style.width = "100%"
+        comboRemainVis.style.backgroundColor = "limegreen"
+        alert("TIMES UP")
+      }
+
+
 
 //make the combo work for real
 // with progress bar
