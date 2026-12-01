@@ -20,19 +20,19 @@
         <div class="playing-area">
 
 
-            <div class="target-out">
-                <div class="target-mid">
-                    <div class="target-inside"></div>
+            <div class="target-out" style="background-color: #f00;">
+                <div class="target-mid" style="background-color: #000;">
+                    <div class="target-inside" style="background-color: #fff;">1</div>
                 </div>
             </div>
-            <div class="target-out">
-                <div class="target-mid">
-                    <div class="target-inside"></div>
+            <div class="target-out" style="background-color: #f00;">
+                <div class="target-mid" style="background-color: #000;">
+                    <div class="target-inside" style="background-color: #fff;">2</div>
                 </div>
             </div>
-            <div class="target-out">
-                <div class="target-mid">
-                    <div class="target-inside"></div>
+            <div class="target-out" style="background-color: #f00;">
+                <div class="target-mid" style="background-color: #000;">
+                    <div class="target-inside" style="background-color: #fff;">3</div>
                 </div>
             </div>
 
@@ -58,7 +58,6 @@
         target1.style.display = "none"
         target2.style.display = "none"
         target3.style.display = "none"
-
         let target1Top
         let target1Right
 
@@ -68,22 +67,66 @@
         let target3Top
         let target3Right
 
-        function fadeInTarget(){
+        let targetRed = document.querySelectorAll(".target-out")
+        let targetBlack = document.querySelectorAll(".target-mid")
+        let targetWhite = document.querySelectorAll(".target-inside")
+        let score = 0
+
+        function clickDetect() {
+            targetRed.forEach(element => element.addEventListener("click", clickTest))
+            targetBlack.forEach(element => element.addEventListener("click", clickTest))
+            targetWhite.forEach(element => element.addEventListener("click", clickTest))
+        }
+
+
+
+        function clickTest(event) {
+
+
+            /*
+            if (event.currentTarget.style.backgroundColor == "rgb(255, 255, 255)")
+                console.log("white")
+            else if (event.currentTarget.style.backgroundColor == "rgb(0, 0, 0)")
+                console.log("black")
+            else if (event.currentTarget.style.backgroundColor == "rgb(255, 0, 0)") {
+                console.log("PIROS MO")
+            }
+            */
+            //works cleaner
+            switch (event.currentTarget.style.backgroundColor) {
+                case "rgb(255, 255, 255)":
+                    console.log("white")
+                    score ++
+                    break;
+                case "rgb(0, 0, 0)":
+                    console.log("black")
+                    score ++
+                    break;
+                case "rgb(255, 0, 0)":
+                    console.log("PIROS MO")
+                    score ++
+                    break
+
+                default:
+                    break;
+            }
+
+        }
+
+        clickDetect()
+        function fadeInTarget() {
             target1.style.animation = "fadeIn 1s"
             target2.style.animation = "fadeIn 1s"
             target3.style.animation = "fadeIn 1s"
         }
-        function fadeinTargetReset(){
-        setTimeout(fadeInTarget)                
+        function fadeinTargetReset() {
+            setTimeout(fadeInTarget)
             target1.style.animation = "none"
             target2.style.animation = "none"
             target3.style.animation = "none"
 
-        
+
         }
-
-
-
 
         function startGame() {
 
@@ -126,9 +169,51 @@
             target3.style.top = target3Top + "%"
             target3.style.right = target3Right + "%"
             target3.style.display = "block"
-fadeinTargetReset()
+            fadeinTargetReset()
+        }
+        function hit1() {
+            let target1LOR = Math.round(Math.random() * 1)
+            if (target1LOR == 0) {
+                target1Right = Math.floor(Math.random() * 50)
+            }
+            else { target1Right = Math.floor(Math.random() * 50) * (-1) }
+            target1Top = Math.floor(Math.random() * 70)
+            target1.style.display = "none"
+            target1.style.top = target1Top + "%"
+            target1.style.right = target1Right + "%"
+            target1.style.display = "block"
+            fadeinTargetReset()
+        }
+        function hit2() {
+            let target2LOR = Math.round(Math.random() * 1)
+            if (target2LOR == 0) {
+                target2Right = Math.floor(Math.random() * 50)
+            }
+            else { target2Right = Math.floor(Math.random() * 50) * (-1) }
+            target2Top = Math.floor(Math.random() * 70)
+            target2.style.display = "none"
+            target2.style.top = target2Top + "%"
+            target2.style.right = target2Right + "%"
+            target2.style.display = "block"
+            fadeinTargetReset()
+        }
+        function hit3() {
+            let target3LOR = Math.round(Math.random() * 1)
+            if (target3LOR == 0) {
+                target3Right = Math.floor(Math.random() * 50)
+            }
+            else { target3Right = Math.floor(Math.random() * 50) * (-1) }
+            target3Top = Math.floor(Math.random() * 70)
+            target3.style.display = "none"
+            target3.style.top = target3Top + "%"
+            target3.style.right = target3Right + "%"
+            target3.style.display = "block"
+            fadeinTargetReset()
         }
 
+
+
+        /* setInterval(startGame, 5000)*/
 
 
     </script>
