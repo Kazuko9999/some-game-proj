@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Document</title>
+</head>
+
+<body>
+    <div class="header">
+        <div class="page-top"> <button class="header-button" id="top">back to Top</button></div>
+        <div class="leaderboard-pull"><button class="header-button" id="leaderboardBtn">Open leaderboards</button></div>
+        <div class="" style="background-color: #fff;"><button class="header-button" id="bottom">down to Bottom</button>
+        </div>
+    </div>
+
+    <div class="main-shooter">
+        <div class="playing-area">
+
+
+            <div class="target-out">
+                <div class="target-mid">
+                    <div class="target-inside"></div>
+                </div>
+            </div>
+            <div class="target-out">
+                <div class="target-mid">
+                    <div class="target-inside"></div>
+                </div>
+            </div>
+            <div class="target-out">
+                <div class="target-mid">
+                    <div class="target-inside"></div>
+                </div>
+            </div>
+
+
+        </div>
+        <div class="shoot-settings">
+        </div>
+        <div class="start-shooting">
+            <button onclick="startGame()">START</button>
+        </div>
+    </div>
+
+
+
+
+
+    <script defer>
+        let playCont = document.querySelector(".playing-area")
+        let target1 = document.querySelectorAll(".target-out")[0]
+        let target2 = document.querySelectorAll(".target-out")[1]
+        let target3 = document.querySelectorAll(".target-out")[2]
+        /*playCont.innerHTML = target.repeat(5)*/
+        target1.style.display = "none"
+        target2.style.display = "none"
+        target3.style.display = "none"
+
+        let target1Top
+        let target1Right
+
+        let target2Top
+        let target2Right
+
+        let target3Top
+        let target3Right
+
+        function fadeInTarget(){
+            target1.style.animation = "fadeIn 1s"
+            target2.style.animation = "fadeIn 1s"
+            target3.style.animation = "fadeIn 1s"
+        }
+        function fadeinTargetReset(){
+        setTimeout(fadeInTarget)                
+            target1.style.animation = "none"
+            target2.style.animation = "none"
+            target3.style.animation = "none"
+
+        
+        }
+
+
+
+
+        function startGame() {
+
+            let target1LOR = Math.round(Math.random() * 1)
+            if (target1LOR == 0) {
+                target1Right = Math.floor(Math.random() * 50)
+            }
+            else { target1Right = Math.floor(Math.random() * 50) * (-1) }
+
+            let target2LOR = Math.round(Math.random() * 1)
+            if (target2LOR == 0) {
+                target2Right = Math.floor(Math.random() * 50)
+            }
+            else { target2Right = Math.floor(Math.random() * 50) * (-1) }
+
+            let target3LOR = Math.round(Math.random() * 1)
+            if (target3LOR == 0) {
+                target3Right = Math.floor(Math.random() * 50)
+            }
+            else { target3Right = Math.floor(Math.random() * 50) * (-1) }
+
+
+
+            target1Top = Math.floor(Math.random() * 70)
+            target2Top = Math.floor(Math.random() * 70)
+            target3Top = Math.floor(Math.random() * 70)
+
+
+            target1.style.display = "none"
+            target1.style.top = target1Top + "%"
+            target1.style.right = target1Right + "%"
+            target1.style.display = "block"
+
+            target2.style.display = "none"
+            target2.style.top = target2Top + "%"
+            target2.style.right = target2Right + "%"
+            target2.style.display = "block"
+
+            target3.style.display = "none"
+            target3.style.top = target3Top + "%"
+            target3.style.right = target3Right + "%"
+            target3.style.display = "block"
+fadeinTargetReset()
+        }
+
+
+
+    </script>
+</body>
+
+</html>

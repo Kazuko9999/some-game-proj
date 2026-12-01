@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Uncial+Antiqua&display=swap');
+
+* {
+    margin: 0;
+    font-family: "Uncial Antiqua", system-ui;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 1em;
+
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    padding: 1em;
+
+}
+
+.header-button {}
+
+.playing-area {
+    margin: auto;
+    margin-top: 7em;
+    width: 120vh;
+    aspect-ratio: 16/9;
+    background-color: rgba(3, 80, 8, 0.501);
+    border: 8px outset rgba(0, 0, 0, 0.63);
+    margin: 40px auto;
+    padding: 24px;
+}
+
+
+
+
+.target-out{
+    position: relative;
+    top: 1%;
+    right: 1%;
+    margin: auto;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background-color: red;
+    z-index: 0;
+}
+
+.target-mid{
+    position: relative;
+    top: 23%;
+    justify-self: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: black;
+    z-index: 1;
+}
+
+.target-inside{
+    position: relative;
+    top: 25%;
+    justify-self: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: white;
+    z-index: 2;
+}
+
+
+
+@keyframes fadeIn {
+    0%{opacity: 0;}
+    50%{opacity: 0.5;}
+    100%{opacity: 1;}
+
+}
