@@ -22,17 +22,17 @@
 
             <div class="target-out" style="background-color: #f00;">
                 <div class="target-mid" style="background-color: #000;">
-                    <div class="target-inside" style="background-color: #fff;">1</div>
+                    <div class="target-inside" style="background-color: #fff;" id="firstTargetff"></div>
                 </div>
             </div>
             <div class="target-out" style="background-color: #f00;">
                 <div class="target-mid" style="background-color: #000;">
-                    <div class="target-inside" style="background-color: #fff;">2</div>
+                    <div class="target-inside" style="background-color: #fff;" id="secondTargetff"></div>
                 </div>
             </div>
             <div class="target-out" style="background-color: #f00;">
                 <div class="target-mid" style="background-color: #000;">
-                    <div class="target-inside" style="background-color: #fff;">3</div>
+                    <div class="target-inside" style="background-color: #fff;" id="thirdTargetff"></div>
                 </div>
             </div>
 
@@ -54,6 +54,10 @@
         let target1 = document.querySelectorAll(".target-out")[0]
         let target2 = document.querySelectorAll(".target-out")[1]
         let target3 = document.querySelectorAll(".target-out")[2]
+
+        let firstTargetFF = document.getElementById("firstTargetff")
+        let secondTargetFF = document.getElementById("secondTargetff")
+        let thirdTargetFF = document.getElementById("thirdTargetff")
 
         target1.style.display = "none"
         target2.style.display = "none"
@@ -96,32 +100,38 @@
                 default:
                     break;
             }
-        
-            if (event.currentTarget.innerHTML.includes('<div class="target-inside" style="background-color: #fff;">1</div>')){
+
+
+            if (event.currentTarget.innerHTML.includes('<div class="target-inside" style="background-color: #fff;" id="firstTargetff"></div>')) {
+
                 hit1()
             }
-            else if (event.currentTarget.innerHTML.includes('<div class="target-inside" style="background-color: #fff;">2</div>')){
-               hit2()
+            else if (event.currentTarget.innerHTML.includes('<div class="target-inside" style="background-color: #fff;" id="secondTargetff"></div>')) {
+
+
+                hit2()
             }
-            else if (event.currentTarget.innerHTML.includes('<div class="target-inside" style="background-color: #fff;">3</div>')){
+            else if (event.currentTarget.innerHTML.includes('<div class="target-inside" style="background-color: #fff;" id="thirdTargetff"></div>')) {
+
+
                 hit3()
             }
         }
 
         clickDetect()
-       /* function fadeInTarget() {
-            target1.style.animation = "fadeIn 1s"
-            target2.style.animation = "fadeIn 1s"
-            target3.style.animation = "fadeIn 1s"
-        }
-        function fadeinTargetReset() {
-            setTimeout(fadeInTarget)
-            target1.style.animation = "none"
-            target2.style.animation = "none"
-            target3.style.animation = "none"
-
-
-        }*/
+        /* function fadeInTarget() {
+             target1.style.animation = "fadeIn 1s"
+             target2.style.animation = "fadeIn 1s"
+             target3.style.animation = "fadeIn 1s"
+         }
+         function fadeinTargetReset() {
+             setTimeout(fadeInTarget)
+             target1.style.animation = "none"
+             target2.style.animation = "none"
+             target3.style.animation = "none"
+ 
+ 
+         }*/
 
         function startGame() {
 
@@ -203,7 +213,7 @@
             target3.style.top = target3Top + "%"
             target3.style.right = target3Right + "%"
             target3.style.display = "block"
-           // fadeinTargetReset()
+            // fadeinTargetReset()
         }
 
 
