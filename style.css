@@ -70,7 +70,11 @@
     font-size: 1px;
 }
 
-
+.combo-cont{
+    margin: auto;
+    text-align: center;
+    font-size: 1em;
+}
 
 @keyframes fadeIn {
     0%{opacity: 0;}

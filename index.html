@@ -17,9 +17,8 @@
     </div>
 
     <div class="main-shooter">
+        <div class="combo-cont">Combo: <span id="combo">0</span> X </div>
         <div class="playing-area">
-
-
             <div class="target-out" style="background-color: #f00;">
                 <div class="target-mid" style="background-color: #000;">
                     <div class="target-inside" style="background-color: #fff;" id="firstTargetff"></div>
@@ -76,13 +75,16 @@
         let targetWhite = document.querySelectorAll(".target-inside")
         let score = 0
 
+        let combo = 0
+        let comboCont = document.getElementById("combo")
+
+
         function clickDetect() {
             targetRed.forEach(element => element.addEventListener("click", clickTest))
             targetBlack.forEach(element => element.addEventListener("click", clickTest))
             targetWhite.forEach(element => element.addEventListener("click", clickTest))
+
         }
-
-
 
         function clickTest(event) {
             //works cleaner
@@ -103,22 +105,25 @@
 
 
             if (event.currentTarget.innerHTML.includes('<div class="target-inside" style="background-color: #fff;" id="firstTargetff"></div>')) {
-
                 hit1()
+                WOMBO()
             }
             else if (event.currentTarget.innerHTML.includes('<div class="target-inside" style="background-color: #fff;" id="secondTargetff"></div>')) {
-
-
                 hit2()
+                WOMBO()
             }
             else if (event.currentTarget.innerHTML.includes('<div class="target-inside" style="background-color: #fff;" id="thirdTargetff"></div>')) {
-
-
                 hit3()
+                WOMBO()
             }
+
+
+
+
         }
 
         clickDetect()
+
         /* function fadeInTarget() {
              target1.style.animation = "fadeIn 1s"
              target2.style.animation = "fadeIn 1s"
@@ -216,7 +221,16 @@
             // fadeinTargetReset()
         }
 
+        function WOMBO() { 
+        let comboTimeout = setTimeout(WOMBOreset, 4000)
+        }
+        function WOMBOreset() {
+            console.log("lejart az ido")
+            clearTimeout(WOMBO)
+        }
 
+//make the combo work for real
+// with progress bar
 
         /* setInterval(startGame, 5000)*/
 
