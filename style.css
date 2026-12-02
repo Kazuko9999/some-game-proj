@@ -1,218 +1,230 @@
-@import url('https://fonts.googleapis.com/css2?family=Uncial+Antiqua&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Uncial+Antiqua&display=swap");
+@font-face {
+  font-family: myFont;
+  src: url(GeistMonoNerdFont-Black.otf);
+}
 
 * {
-    margin: 0;
-    font-family: "Uncial Antiqua", system-ui;
-    font-weight: 400;
-    font-style: normal;
-    font-size: 1em;
+  margin: 0;
+  font-family: "myFont", system-ui;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 1em;
+}
+body {
+  background: #0c0c0c;
+  color: white;
 }
 
 a {
-    color: black;
-    text-decoration: none;
+  color: black;
+  text-decoration: none;
 }
 
-.header {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: flex-start;
-    padding: 1em;
+header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 1em;
 }
 
 .leaderboard-pull {
-    position: relative;
-    left: 75px;
+  position: relative;
+  left: 75px;
 }
 
 #top {
-    position: fixed;
+  position: fixed;
 }
 
 .playing-area {
-    margin: auto;
-    margin-top: 7em;
-    width: 105vh;
-    aspect-ratio: 16/9;
-    background-color: rgba(3, 80, 8, 0.501);
-    border: 8px outset rgba(0, 0, 0, 0.63);
-    margin: 40px auto;
-    padding: 24px;
+  margin: auto;
+  margin-top: 7em;
+  width: 105vh;
+  aspect-ratio: 16/9;
+  background-color: rgba(3, 80, 8, 0.501);
+  border: 8px outset rgba(0, 0, 0, 0.63);
+  margin: 40px auto;
+  padding: 24px;
 }
 
 .target-out {
-    position: relative;
-    top: 1%;
-    right: 1%;
-    margin: auto;
-    width: 70px;
-    height: 70px;
-    border-radius: 50%;
-    background-color: red;
-    z-index: 0;
+  position: relative;
+  top: 1%;
+  right: 1%;
+  margin: auto;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background-color: red;
+  z-index: 0;
 }
 
 .target-mid {
-    position: relative;
-    top: 23%;
-    justify-self: center;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background-color: black;
-    z-index: 1;
+  position: relative;
+  top: 23%;
+  justify-self: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: black;
+  z-index: 1;
 }
-.main-shooter{
-    position: relative;
+.main-shooter {
+  position: relative;
 }
 
-
-#blurContainer{
-    z-index: 1;
-    position: absolute;
-    width: 150%;
-    height: 150%;
-    display: none;
-    background-color: rgba(255, 255, 255, 0.609);
+#blurContainer {
+  z-index: 1;
+  position: absolute;
+  width: 150%;
+  height: 150%;
+  display: none;
+  background-color: rgba(255, 255, 255, 0.609);
 }
 
 .target-inside {
-    position: relative;
-    top: 25%;
-    justify-self: center;
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    background-color: white;
-    z-index: 2;
-    user-select: none;
-    color: rgb(0, 0, 0);
-    font-size: 1px;
+  position: relative;
+  top: 25%;
+  justify-self: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: white;
+  z-index: 2;
+  user-select: none;
+  color: rgb(0, 0, 0);
+  font-size: 1px;
 }
 
 .combo-cont {
-    margin: auto;
-    text-align: center;
-    font-size: 1em;
+  margin: auto;
+  text-align: center;
+  font-size: 1em;
 }
 
 .start-shooting {
-    display: flex;
-    justify-content: center;
+  display: flex;
+  justify-content: center;
 }
 
 #StartGame {
-    padding: 2vh;
-    font-size: 3vh;
-    box-shadow: 3px 3px 0px 0px #dc2d02;
-    background-color: #ffb908;
-    border-radius: 20px;
-    border: 2px solid #faa507;
-    display: inline-block;
-    cursor: pointer;
-    color: #ffffff;
-    font-family: Arial;
-    font-size: 17px;
-    padding: 21px 39px;
-    text-decoration: none;
-    text-shadow: 0px 1px 0px #dc2d02;
+  font-weight: 700;
+  color: black;
+  padding: 2vh;
+  font-size: 3vh;
+  box-shadow: 3px 3px 0px 0px #dc2d02;
+  background-color: #ffb908;
+  border-radius: 20px;
+  border: 2px solid #faa507;
+  display: inline-block;
+  cursor: pointer;
+  font-family: Arial;
+  font-size: 17px;
+  padding: 21px 39px;
+  text-decoration: none;
+  text-shadow: 0px 1px 0px #dc2d02;
 }
 
 #StartGame:hover {
-    background-color: #faa507;
+  background-color: #faa507;
 }
 
 #StartGame:active {
-    position: relative;
-    top: 1px;
+  position: relative;
+  top: 1px;
 }
 
 .final-score {
-    display: flex;
-    justify-content: center;
+  display: flex;
+  justify-content: center;
 }
 
 .combo-bar {
-    margin: auto;
-    width: 300px;
-    height: 15px;
-    background-color: #333;
-    border-radius: 20px;
-    overflow: hidden;
+  margin: auto;
+  width: 300px;
+  height: 15px;
+  background-color: #333;
+  border-radius: 20px;
+  overflow: hidden;
 }
 
 .combo-progress {
-    width: 100%;
-    height: 100%;
-    background-color: limegreen;
-    border-radius: 20px;
+  width: 100%;
+  height: 100%;
+  background-color: limegreen;
+  border-radius: 20px;
 }
 
-.popupSaveScore{
-    padding: 2vh;
-    backdrop-filter: blur(0px)!important;
-    display: none;
-    background-color: #fc7a57;
-    width: 60%;
-    aspect-ratio: 16/9;
-    position: fixed;
-    top: 14%;
-    left: 20%;
-    z-index: 2;  border: 5px ridge #000000;
+.popupSaveScore {
+  margin-top: -1rem;
+  padding-top: 2rem;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: none;
+  background-color: #fc7b5750;
+  width: 60%;
+  aspect-ratio: 16/9;
+  position: fixed;
+  top: 14%;
+  left: 20%;
+  z-index: 2;
+  border: 5px ridge #000000;
   border-radius: 11px;
 }
 
 #inputName {
-    margin: auto;
-    width: 65%;
-    padding: 1em;
-    text-align: center;
+  margin: auto;
+  width: 65%;
+  padding: 1em;
+  text-align: center;
 }
 
 .saveForm {
-    display: flex;
-    flex-direction: column;
-    gap: 13px;
-    margin-left: auto;
-    margin-right: auto;
-    width: 80%;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  margin-left: auto;
+  margin-right: auto;
+  width: 80%;
+  z-index: 30;
 }
 #formSubmit,
-#formNoSubmit{
-    margin: auto;
-    width: 50%;
-
+#formNoSubmit {
+  margin: auto;
+  width: 50%;
 }
-.actual-settings{
-    background-color: #2a2e3484;
-    position: absolute;
-    width: 16%;
-    left: 83%;
-}
-
-.disBlock{
-    display: block;
-}
-.disNon{
-    display: none;
+.actual-settings {
+  display: none;
+  background-color: #2a2e3484;
+  position: absolute;
+  width: 16%;
+  left: 83%;
 }
 
-.settings-form{
-    z-index: 4;
-    margin-left: auto;
-    margin-right: 5%;
-    align-items: center;
-    gap: 1vh;
-    display: flex;
-    text-align: center;
-    flex-direction: column;
+.disBlock {
+  display: block;
+}
+.disNon {
+  display: none;
 }
 
-.formDiv{
-    width: 30%;
-text-align: center;
-    display: flex;
-    justify-content: space-between;
-    flex-direction: row;
+.settings-form {
+  z-index: 4;
+  margin-left: auto;
+  margin-right: 5%;
+  align-items: center;
+  gap: 1vh;
+  display: flex;
+  text-align: center;
+  flex-direction: column;
+}
+
+.formDiv {
+  width: 30%;
+  text-align: center;
+  display: flex;
+  justify-content: space-between;
+  flex-direction: row;
 }
