@@ -6,22 +6,34 @@
     font-weight: 400;
     font-style: normal;
     font-size: 1em;
+}
 
+a {
+    color: black;
+    text-decoration: none;
 }
 
 .header {
     display: flex;
+    flex-direction: row;
     justify-content: space-between;
+    align-items: flex-start;
     padding: 1em;
-
 }
 
-.header-button {}
+.leaderboard-pull {
+    position: relative;
+    left: 75px;
+}
+
+#top {
+    position: fixed;
+}
 
 .playing-area {
     margin: auto;
     margin-top: 7em;
-    width: 120vh;
+    width: 105vh;
     aspect-ratio: 16/9;
     background-color: rgba(3, 80, 8, 0.501);
     border: 8px outset rgba(0, 0, 0, 0.63);
@@ -29,11 +41,7 @@
     padding: 24px;
 }
 
-
-
-
-.target-out{
-    
+.target-out {
     position: relative;
     top: 1%;
     right: 1%;
@@ -45,7 +53,7 @@
     z-index: 0;
 }
 
-.target-mid{
+.target-mid {
     position: relative;
     top: 23%;
     justify-self: center;
@@ -55,8 +63,21 @@
     background-color: black;
     z-index: 1;
 }
+.main-shooter{
+    position: relative;
+}
 
-.target-inside{
+
+#blurContainer{
+    z-index: 1;
+    position: absolute;
+    width: 150%;
+    height: 150%;
+    display: none;
+    background-color: rgba(255, 255, 255, 0.609);
+}
+
+.target-inside {
     position: relative;
     top: 25%;
     justify-self: center;
@@ -70,48 +91,50 @@
     font-size: 1px;
 }
 
-.combo-cont{
+.combo-cont {
     margin: auto;
     text-align: center;
     font-size: 1em;
 }
 
-.start-shooting{
+.start-shooting {
     display: flex;
     justify-content: center;
 }
 
-#StartGame{
-   padding: 2vh; 
-   font-size: 3vh;
-   box-shadow: 3px 3px 0px 0px #dc2d02;
-	background-color:#ffb908;
-	border-radius:20px;
-	border:2px solid #faa507;
-	display:inline-block;
-	cursor:pointer;
-	color:#ffffff;
-	font-family:Arial;
-	font-size:17px;
-	padding:21px 39px;
-	text-decoration:none;
-	text-shadow:0px 1px 0px #dc2d02;
+#StartGame {
+    padding: 2vh;
+    font-size: 3vh;
+    box-shadow: 3px 3px 0px 0px #dc2d02;
+    background-color: #ffb908;
+    border-radius: 20px;
+    border: 2px solid #faa507;
+    display: inline-block;
+    cursor: pointer;
+    color: #ffffff;
+    font-family: Arial;
+    font-size: 17px;
+    padding: 21px 39px;
+    text-decoration: none;
+    text-shadow: 0px 1px 0px #dc2d02;
 }
-#StartGame:hover{
-    background-color:#faa507;
+
+#StartGame:hover {
+    background-color: #faa507;
 }
+
 #StartGame:active {
-	position:relative;
-	top:1px;
+    position: relative;
+    top: 1px;
 }
 
-.final-score{
+.final-score {
     display: flex;
     justify-content: center;
 }
 
-.combo-bar{
-margin: auto;
+.combo-bar {
+    margin: auto;
     width: 300px;
     height: 15px;
     background-color: #333;
@@ -119,17 +142,35 @@ margin: auto;
     overflow: hidden;
 }
 
-.combo-progress{
+.combo-progress {
     width: 100%;
     height: 100%;
     background-color: limegreen;
     border-radius: 20px;
 }
 
+.popupSaveScore{
+    backdrop-filter: blur(0px)!important;
+    display: none;
+    background-color: #fc7a57;
+    width: 60%;
+    aspect-ratio: 16/9;
+    position: fixed;
+    top: 20%;
+    left: 20%;
+    z-index: 2;  border: 5px ridge #000000;
+  border-radius: 11px;
+}
 
-@keyframes fadeIn {
-    0%{opacity: 0;}
-    50%{opacity: 0.5;}
-    100%{opacity: 1;}
+#inputName {
+    width: 100%;
+    padding: 1em;
+    text-align: center;
 
+}
+
+.saveForm {
+    margin-left: auto;
+    margin-right: auto;
+    width: 80%;
 }

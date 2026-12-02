@@ -5,21 +5,31 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="icon-recolored.png" type="image/x-icon">
     <title>Document</title>
 </head>
 
-<body>
+<body id="body">
+    <div id="blurContainer" ></div>
+    
     <div class="header">
-        <div class="page-top"> <button class="header-button" id="top">BACK TO TOP</button></div>
+        <div class="page-top"> <button class="header-button" id="top"> <a href="#body">BACK TO TOP</a> </button></div>
         <div class="leaderboard-pull"><button class="header-button" id="leaderboardBtn">OPEN LEADERBOARDS</button></div>
-        <div class="" style="background-color: #fff;"><button class="header-button" id="bottom">DOWN TO BOTTOM</button>
-        </div>
+        <div class="settings-popup" style="background-color: #fff;"><button class="header-button" id="bottom">OPEN
+                SETTINGS</button></div>
     </div>
 
     <div class="main-shooter">
         <div class="combo-cont">Combo: <span id="combo">0</span> X </div>
         <div class="combo-bar">
             <div class="combo-progress"></div>
+        </div>
+
+
+        <div class="popupSaveScore">
+            <form class="saveForm">
+                <input type="text" placeholder="give us a name for this marvelous score" id="inputName">
+            </form>
         </div>
 
 
@@ -46,15 +56,33 @@
         <div class="shoot-settings">
         </div>
         <div class="start-shooting">
-            <button onclick="startGame()" id="StartGame" >START</button>
+            <button onclick="startGame()" id="StartGame">START</button>
         </div>
     </div>
+
+
+    <div class="playing-area"></div>
+    <div class="playing-area"></div>
+    <div class="playing-area"></div>
+    <div class="playing-area"></div>
+    <div class="playing-area"></div>
+    <div class="playing-area"></div>
 
 
 
 
 
     <script defer>
+        let currentUser = {
+            name: "",
+            highCombo: 0,
+            highScore: 0,
+            diff: ""
+        }
+        let saveRunCont = document.querySelector(".popupSaveScore")
+        let mainShooterCont = document.querySelector(".main-shooter")
+        let blurCont = document.querySelector("#blurContainer")
+
         let playCont = document.querySelector(".playing-area")
         let target1 = document.querySelectorAll(".target-out")[0]
         let target2 = document.querySelectorAll(".target-out")[1]
@@ -83,7 +111,7 @@
         let scoreCont = document.querySelector(".final-score")
 
         let combo = 0
-        let comboInterval = 4000
+        let comboInterval = 1000
         let timer
         let timerInterval
         let comboCont = document.getElementById("combo")
@@ -97,23 +125,19 @@
             targetWhite.forEach(element => element.addEventListener("click", clickTest))
 
         }
-
         function clickTest(event) {
-
-            
-
             switch (event.currentTarget.style.backgroundColor) {
                 case "rgb(255, 255, 255)":
                     score++
-                     
+
                     break;
                 case "rgb(0, 0, 0)":
                     score++
-                    
+
                     break;
                 case "rgb(255, 0, 0)":
                     score++
-                     wombo()
+                    wombo()
                     break
 
                 default:
@@ -129,7 +153,6 @@
             else if (event.currentTarget.innerHTML.includes('<div class="target-inside" style="background-color: #fff;" id="thirdTargetff"></div>')) {
                 hit3()
             }
-
         }
         clickDetect()
         /* function fadeInTarget() {
@@ -229,57 +252,48 @@
             // fadeinTargetReset()
         }
 
-        function wombo(){
-        combo ++
-        clearTimeout(timer)
-        clearInterval(timerInterval)
-        comboCont.innerHTML = combo
-        timer = setTimeout(startWombo,comboInterval)
-   
-        
-        endTime = Date.now()+ comboInterval
-        timerInterval = setInterval(()=>{
-            hatralevo = endTime - Date.now()
-            percent = (hatralevo / comboInterval) * 100
-            comboRemainVis.style.width = percent + "%"
-        
-            if (percent >= 75 ){
-                comboRemainVis.style.backgroundColor = "limegreen"
-            }
-            else if(percent >= 40){
-                comboRemainVis.style.backgroundColor = "#faa507"
-            }
-            else if( percent >= 3){
-                comboRemainVis.style.backgroundColor = "#df2d02"          
-            }
-        
-        },50)
+        function wombo() {
+            combo++
+            clearTimeout(timer)
+            clearInterval(timerInterval)
+            comboCont.innerHTML = combo
+            timer = setTimeout(womboExp, comboInterval)
 
+            endTime = Date.now() + comboInterval
+            timerInterval = setInterval(() => {
+                hatralevo = endTime - Date.now()
+                percent = (hatralevo / comboInterval) * 100
+                comboRemainVis.style.width = percent + "%"
+                console.log(hatralevo + " hatralevo")
+                console.log(percent + " percent")
+                if (percent >= 75) {
+                    comboRemainVis.style.backgroundColor = "limegreen"
+                }
+                else if (percent >= 40) {
+                    comboRemainVis.style.backgroundColor = "#faa507"
+                }
+                else if (percent >= 3) {
+                    comboRemainVis.style.backgroundColor = "#df2d02"
+                }
+            }, 50)
+        }
+        function womboExp() {
+            combo = 0
+            comboCont.innerHTML = combo
+            scoreCont.innerHTML = 'Your score: ' + score
+            score = 0
+            target1.style.display = "none"
+            target2.style.display = "none"
+            target3.style.display = "none"
+            clearInterval(timerInterval)
+            comboRemainVis.style.width = "100%"
+            comboRemainVis.style.backgroundColor = "limegreen"
+            localStorage.setItem("currentUser", JSON.stringify(currentUser))
+            saveRunCont.style.display = "block"
+            blurCont.style.display="block"
+           
 
-
-
-      }
-        function startWombo(){
-        combo = 0
-        comboCont.innerHTML = combo
-        scoreCont.innerHTML = 'Your score: ' + score
-        target1.style.display = "none"
-        target2.style.display = "none"
-        target3.style.display = "none"
-        clearInterval(timerInterval)
-        comboRemainVis.style.width = "100%"
-        comboRemainVis.style.backgroundColor = "limegreen"
-        alert("TIMES UP")
-      }
-
-
-
-//make the combo work for real
-// with progress bar
-
-        /* setInterval(startGame, 5000)*/
-
-
+        }
     </script>
 </body>
 
