@@ -13,15 +13,14 @@
     <div id="blurContainer"></div>
 
 
-    
     <div class="header">
         <div class="page-top"> <button class="header-button" id="top"> <a href="#body">BACK TO TOP</a> </button></div>
         <div class="leaderboard-pull"><button class="header-button" id="leaderboardBtn">OPEN LEADERBOARDS</button></div>
         <div class="settings-popup" style="background-color: #fff;"><button class="header-button"
-                id="open-settings" onclick="openSettings()" >OPEN SETTINGS</button></div>
+                id="open-settings" onclick="openSettings()"    >OPEN SETTINGS</button></div>
     </div>
 
-<div class="actual-settings">
+    <div class="actual-settings">
         <form action=""class = "settings-form">
             <p>dIFFICULTY</p>
             <div class="formDiv" ><input type="radio" name="difficulty"  id="baby" value="baby" ><label for="baby">Baby</label></div>
@@ -32,6 +31,8 @@
             <div class="formDiv" ><input type="submit" value="submit"></div>
         </form>
     </div>
+
+
     <div class="main-shooter">
         <div class="combo-cont">Combo: <span id="combo">0</span> X </div>
         <div class="combo-bar">
@@ -44,8 +45,8 @@
                 <input type="text" placeholder="give us a name for this marvelous score" id="inputName" maxlength="128">
                 <button id="formSubmit" onclick="submitTheForm()">submit to leaderboard</button>
                 <button id="formNoSubmit" onclick="submitTheFormNO() ">dont save this run</button>
-            
-        </div>
+            </form>
+            </div>
 
 
         <div class="final-score">Your score: 0 </div>
@@ -217,6 +218,7 @@
             target3.style.display = "block"
             //fadeinTargetReset()
         }
+
         function hit1() {
             target1LOR = Math.round(Math.random() * 1)
             if (target1LOR == 0) {
