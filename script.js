@@ -5,6 +5,7 @@ let currentUser = {
     diff: ""
 }
 
+
 //INITIALIZAZTION
 let formNameInp = document.getElementById("inputName")
 let tempCombo = 0
@@ -49,6 +50,7 @@ target1.style.display = "none"
 target2.style.display = "none"
 target3.style.display = "none"
 
+//adds score based on which color you click--
 function clickDetect() {
     targetRed.forEach(element => element.addEventListener("click", clickTest))
     targetBlack.forEach(element => element.addEventListener("click", clickTest))
@@ -79,10 +81,15 @@ function clickTest(event) {
         hit3()
     }
 }
+clickDetect()
+//--
+
+//displays the difficulty settings
 function openSettings(){
     settingsCont.classList.toggle("disBlock")
 }
-clickDetect()
+
+//summons the targets, and resets stats
 function startGame() {
     let target1LOR = Math.round(Math.random() * 1)
     if (target1LOR == 0) {
@@ -116,6 +123,8 @@ function startGame() {
     target3.style.display = "block"
     //fadeinTargetReset()
 }
+
+//re-summons the targets on hit--
 function hit1() {
     target1LOR = Math.round(Math.random() * 1)
     if (target1LOR == 0) {
@@ -155,6 +164,10 @@ function hit3() {
     target3.style.display = "block"
     // fadeinTargetReset()
 }
+//--
+
+
+//limited time combo
 function wombo() {
     combo++
     clearTimeout(timer)
@@ -177,6 +190,8 @@ function wombo() {
         }
     }, 50)
 }
+
+//when the combo expires resets targets, gives leaderboard form
 function womboExp() {
     if (combo > tempCombo) { tempCombo = combo }
     if (score > tempScore) { tempScore = score }
@@ -193,31 +208,48 @@ function womboExp() {
     saveRunCont.style.display = "block"
     
 }
+
+//saves the user to localstorage
 function submitTheForm() {
     currentUser.name = formNameInp.value
     currentUser.highCombo = tempCombo
     currentUser.highScore = tempScore
     localStorage.setItem("currentUser", JSON.stringify(currentUser))
     saveRunCont.style.display = "none"
+    addPlayer(currentUser.name,currentUser.highScore)
 
 }
+
+// closes form without saving
 function submitTheFormNO() {
     saveRunCont.style.display = "none"
 
 }
 
 
-
-// creating users with object constructor functin
-
-let = {}
+// creating users with object constructor function
+// leaderboard mukodese
 
 
-function User(name,age,random){
-    this.name = name
-    this.age = age
-    this.random= random
+function saveLeaderboard(players){
+    localStorage.setItem("leaderboard", JSON.stringify(players))
+
+}
+function loadLeaderboard(){
+    return JSON.parse(localStorage.getItem("leaderboard")|| "[]" ) 
+
 }
 
-let newfelhasznalo = new User("cigo","5555" ,"i eat pizza")
-console.log(newfelhasznalo)
+function addPlayer(name,highScore){
+    let players = loadLeaderboard()
+
+    players.push({
+        name: name,
+        score: highScore,
+
+    })
+    saveLeaderboard(players)
+}
+
+
+

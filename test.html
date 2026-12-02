@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .leaderboard-drop {
+        left: 25%;
+        position: absolute;
+        background-color: rgba(0, 0, 0, 0.5);
+        width: 800px;
+        height: 800px;
+      }
+
+      .which-difficulty {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+      }
+      .difficultyLeadBTN {
+        margin: 1rem;
+        padding: 1rem;
+        font-size: 4vh;
+      }
+
+      .leaderboard {
+        width: 32rem;
+        margin: 50px auto;
+        padding: 20px;
+        background: #222222a9;
+        color: white;
+        border-radius: 12px;
+      }
+
+      .leaderboard h1 {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th,
+      td {
+        padding: 12px;
+        text-align: left;
+      }
+
+      th {
+        color: #aaa;
+        border-bottom: 2px solid #444;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="leaderboard-drop">
+      <div class="which-difficulty">
+        <button class="difficultyLeadBTN"  onclick="boardSwitchBaby()" id="babyButton">baby</button>
+        <button class="difficultyLeadBTN"  onclick="boardSwitchTetris()" id="tetrisButton">tetris</button>
+        <button class="difficultyLeadBTN"  onclick="boardSwitchFine()" id="fineButton">fine</button>
+        <button class="difficultyLeadBTN"  onclick="boardSwitchPrefire()" id="prefireButton">prefire</button>
+        <button class="difficultyLeadBTN"  onclick="boardSwitchRainbolt()" id="rainboltButton">rainbolt</button>
+      </div>
+
+      <div class="leaderboard">
+        <h1>Leaderboard</h1>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Player</th>
+              <th>Score</th>
+            </tr>
+          </thead>
+
+          <tbody id="tableBody" >
+            <tr>
+              <td>1</td>
+              <td>PlayerOne</td>
+              <td>2500</td>
+            </tr>
+
+            <tr>
+              <td>2</td>
+              <td>PlayerTwo</td>
+              <td>1800</td>
+            </tr>
+
+            <tr>
+              <td>3</td>
+              <td>PlayerThree</td>
+              <td>1200</td>
+            </tr>
+
+            <tr>
+              <td>4</td>
+              <td>PlayerFour</td>
+              <td>900</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+
+
+    </div>
+    <script defer>
+        let tableBody = document.querySelector("#")
+
+
+        function boardSwitchBaby(){
+            console.log("cigo")
+        }
+
+    </script>
+  </body>
+</html>

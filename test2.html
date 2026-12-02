@@ -1,0 +1,201 @@
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+
+    <style>
+      .leaderboard-drop {
+        left: 25%;
+        position: absolute;
+        background-color: rgba(0, 0, 0, 0.5);
+        width: 800px;
+        height: 800px;
+      }
+
+      .which-difficulty {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+      }
+
+      .difficultyLeadBTN {
+        margin: 1rem;
+        padding: 1rem;
+        font-size: 4vh;
+      }
+
+      .leaderboard {
+        width: 32rem;
+        margin: 50px auto;
+        padding: 20px;
+        background: #222222a9;
+        color: white;
+        border-radius: 12px;
+      }
+
+      .leaderboard h1 {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th,
+      td {
+        padding: 12px;
+        text-align: left;
+      }
+
+      th {
+        color: #aaa;
+        border-bottom: 2px solid #444;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="leaderboard-drop">
+
+      <div class="which-difficulty">
+        <button type="button" class="difficultyLeadBTN" onclick="boardSwitchBaby()">baby</button>
+        <button type="button" class="difficultyLeadBTN" onclick="boardSwitchTetris()">tetris</button>
+        <button type="button" class="difficultyLeadBTN" onclick="boardSwitchFine()">fine</button>
+        <button type="button" class="difficultyLeadBTN" onclick="boardSwitchPrefire()">prefire</button>
+        <button type="button" class="difficultyLeadBTN" onclick="boardSwitchRainbolt()">rainbolt</button>
+      </div>
+
+      <div class="leaderboard">
+        <h1 id="leaderboardTitle">Baby Leaderboard</h1>
+
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Player</th>
+              <th>Score</th>
+            </tr>
+          </thead>
+
+          <tbody id="tableBody">
+            <tr>
+              <td>1</td>
+              <td>PlayerOne</td>
+              <td>2500</td>
+            </tr>
+
+            <tr>
+              <td>2</td>
+              <td>PlayerTwo</td>
+              <td>1800</td>
+            </tr>
+
+            <tr>
+              <td>3</td>
+              <td>PlayerThree</td>
+              <td>1200</td>
+            </tr>
+
+            <tr>
+              <td>4</td>
+              <td>PlayerFour</td>
+              <td>900</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+    <script defer>
+
+      // Selecting the HTML elements
+      let tableBody = document.querySelector("#tableBody");
+      let leaderboardTitle = document.querySelector("#leaderboardTitle");
+
+
+      // Leaderboard data
+      let babyScores = [
+        ["PlayerOne", 2500],
+        ["PlayerTwo", 1800],
+        ["PlayerThree", 1200],
+        ["PlayerFour", 900]
+      ];
+
+      let tetrisScores = [
+        ["TetrisGuy", 5000],
+        ["BlockMaster", 4000],
+        ["PlayerOne", 2500]
+      ];
+
+      let fineScores = [
+        ["FinePlayer", 3000],
+        ["PlayerTwo", 2000]
+      ];
+
+      let prefireScores = [
+        ["FastGuy", 6000],
+        ["PlayerThree", 3500]
+      ];
+
+      let rainboltScores = [
+        ["Rainbolt", 9000],
+        ["PlayerOne", 7000]
+      ];
+
+
+      // Main function responsible for switching leaderboards
+      function changeLeaderboard(name, scores) {
+
+        leaderboardTitle.textContent = name + " Leaderboard";
+
+        // Empty the current table
+        tableBody.innerHTML = "";
+
+        // Add the new scores
+        scores.forEach((player, index) => {
+
+          let newRow = document.createElement("tr");
+
+          newRow.innerHTML = `
+            <td>${index + 1}</td>
+            <td>${player[0]}</td>
+            <td>${player[1]}</td>
+          `;
+
+          tableBody.appendChild(newRow);
+
+        });
+
+      }
+
+
+      // Button functions
+      function boardSwitchBaby() {
+        changeLeaderboard("Baby", babyScores);
+      }
+
+      function boardSwitchTetris() {
+        changeLeaderboard("Tetris", tetrisScores);
+      }
+
+      function boardSwitchFine() {
+        changeLeaderboard("Fine", fineScores);
+      }
+
+      function boardSwitchPrefire() {
+        changeLeaderboard("Prefire", prefireScores);
+      }
+
+      function boardSwitchRainbolt() {
+        changeLeaderboard("Rainbolt", rainboltScores);
+      }
+
+    </script>
+  </body>
+</html>
