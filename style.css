@@ -150,27 +150,69 @@ a {
 }
 
 .popupSaveScore{
+    padding: 2vh;
     backdrop-filter: blur(0px)!important;
     display: none;
     background-color: #fc7a57;
     width: 60%;
     aspect-ratio: 16/9;
     position: fixed;
-    top: 20%;
+    top: 14%;
     left: 20%;
     z-index: 2;  border: 5px ridge #000000;
   border-radius: 11px;
 }
 
 #inputName {
-    width: 100%;
+    margin: auto;
+    width: 65%;
     padding: 1em;
     text-align: center;
-
 }
 
 .saveForm {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
     margin-left: auto;
     margin-right: auto;
     width: 80%;
+}
+#formSubmit,
+#formNoSubmit{
+    margin: auto;
+    width: 50%;
+
+}
+.actual-settings{
+    background-color: #2a2e3484;
+    position: absolute;
+    width: 16%;
+    left: 83%;
+}
+
+.disBlock{
+    display: block;
+}
+.disNon{
+    display: none;
+}
+
+.settings-form{
+    z-index: 4;
+    margin-left: auto;
+    margin-right: 5%;
+    align-items: center;
+    gap: 1vh;
+    display: flex;
+    text-align: center;
+    flex-direction: column;
+}
+
+.formDiv{
+    width: 30%;
+text-align: center;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: row;
 }
