@@ -2,7 +2,7 @@ let currentUser = {
     name: "",
     /*  highCombo: 0,*/
     highScore: 0,
-    /*diff: ""*/
+    diff: ""
 }
 
 
@@ -224,9 +224,10 @@ function submitTheForm() {
     currentUser.name = formNameInp.value
     /* currentUser.highCombo = tempCombo*/
     currentUser.highScore = tempScore
+    currentUser.diff = difficulty
     localStorage.setItem("currentUser", JSON.stringify(currentUser))
     saveRunCont.style.display = "none"
-    addPlayer(currentUser.name, currentUser.highScore)
+    addPlayer(currentUser.name, currentUser.highScore, currentUser.diff)
 
 }
 
@@ -308,24 +309,63 @@ function saveLeaderboard() {
 }
 function loadLeaderboard() {
     return JSON.parse(localStorage.getItem("leaderboard") || "[]")
+    
     //the || "[]" makes it run, even when no items at under "leaderboard"
 
 }
-function addPlayer(nev, magasPont) {
+function addPlayer(nev, magasPont, diff) {
     players = loadLeaderboard()
-
     players.push({
         name: nev,
         score: magasPont,
+        difficulty: diff
 
     })
+
     saveLeaderboard()
 }
+
+//NO DUPE NAMES
+
+let babyScores = []
+let tetrisScores = []
+let fineScores = []
+let prefireScores = []
+let rainboltScores = []
+
 
 
 function leaderboardTest() {
     for (let i = 0; i < loadLeaderboard().length; i++) {
-        console.log(i)
-
+        switch (loadLeaderboard()[i].difficulty) {
+            case "baby":
+                babyScores.push(JSON.stringify(loadLeaderboard()[i]))
+                console.log((i + 1) + " " + JSON.stringify(loadLeaderboard()[i]))
+                break;
+            case "tetris":
+                console.log((i + 1) + " " + JSON.stringify(loadLeaderboard()[i]))
+                break
+            case "fine":
+                console.log((i + 1) + " " + JSON.stringify(loadLeaderboard()[i]))
+                break
+            case "prefire":
+                console.log((i + 1) + " " + JSON.stringify(loadLeaderboard()[i]))
+                break
+            case "rainbolt":
+                console.log((i + 1) + " " + JSON.stringify(loadLeaderboard()[i]))
+            default:
+                break;
+        }
     }
 }
+
+/* trying to sort this stupid array
+let tempscore
+function sortBabies(){
+    for (let i = 0; i < babyScores.length; i++) {
+        if (babyScores[i].includes(0||1||2||3||4||5||6||7||8||9))
+            tempscore = babyScores[i].includes(0||1||2||3||4||5||6||7||8||9)
+        
+    }
+}
+    */

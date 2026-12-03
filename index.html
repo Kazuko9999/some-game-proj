@@ -12,7 +12,7 @@
 <body id="body">
     <header>
         <div class="page-top"> <button class="header-button" id="top"> <a href="#body">BACK TO TOP</a> </button></div>
-        <div class="leaderboard-pull"><button class="header-button" id="leaderboardBtn" onclick="openLeaderboard()">OPEN
+        <div class="leaderboard-pull"><button  disabled class="header-button" id="leaderboardBtn" onclick="openLeaderboard()">OPEN
                 LEADERBOARDS</button></div>
         <div class="settings-popup" style="background-color: #fff;"><button class="header-button" id="open-settings"
                 onclick="openSettings()">OPEN SETTINGS</button></div>
@@ -34,6 +34,7 @@
             <div class="formDiv"><input type="button"  value="Change difficulty" onclick="checkDiff()"></input></div>
         </form>
     </div>
+
 
     <div class="leaderboard-drop">
 
@@ -59,32 +60,27 @@
 
                 <tbody id="tableBody">
                     <tr>
-                        <td></td>
-                        <td></td>
-                        <td></td>
+                        <td>1</td>
+                        <td id="posFName" ></td>
+                        <td id="posFScore" ></td>
                     </tr>
 
                     <tr>
-                        <td></td>
-                        <td></td>
-                        <td></td>
+                        <td>2</td>
+                        <td id="posSName" ></td>
+                        <td id="posSScore" ></td>
                     </tr>
 
                     <tr>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                    </tr>
-
-                    <tr>
-                        <td></td>
-                        <td></td>
-                        <td></td>
+                        <td>3</td>
+                        <td id="posTName" ></td>
+                        <td id="posTScore" ></td>
                     </tr>
                 </tbody>
             </table>
         </div>
     </div>
+
 
     <div class="main-shooter">
         <div class="combo-cont">Combo: <span id="combo">0</span> X </div>
