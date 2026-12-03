@@ -12,23 +12,79 @@
 <body id="body">
     <header>
         <div class="page-top"> <button class="header-button" id="top"> <a href="#body">BACK TO TOP</a> </button></div>
-        <div class="leaderboard-pull"><button class="header-button" id="leaderboardBtn">OPEN LEADERBOARDS</button></div>
-        <div class="settings-popup" style="background-color: #fff;"><button class="header-button"
-                id="open-settings" onclick="openSettings()"    >OPEN SETTINGS</button></div>
-        </header>
+        <div class="leaderboard-pull"><button class="header-button" id="leaderboardBtn" onclick="openLeaderboard()">OPEN
+                LEADERBOARDS</button></div>
+        <div class="settings-popup" style="background-color: #fff;"><button class="header-button" id="open-settings"
+                onclick="openSettings()">OPEN SETTINGS</button></div>
+    </header>
 
     <div class="actual-settings">
-        <form action=""class = "settings-form">
+        <form action="" class="settings-form">
             <p>DIFFICULTY</p>
-            <div class="formDiv" ><input type="radio" name="difficulty"  id="baby" value="baby" ><label for="baby">Baby</label></div>
-            <div class="formDiv" ><input type="radio" name="difficulty"  id="tetris" value="tetris" ><label for="tetris">Tetris</label></div>
-            <div class="formDiv" ><input type="radio" name="difficulty"  id="fine" value="fine" ><label for="fine">Fine</label></div>
-            <div class="formDiv" ><input type="radio" name="difficulty"  id="prefire" value="prefire" ><label for="prefire">Prefire</label></div>
-            <div class="formDiv" ><input type="radio" name="difficulty"  id="rainbolt" value="rainbolt" ><label for="rainbolt">Rainbolt</label></div>
-            <div class="formDiv" ><input type="submit" value="submit"></div>
+            <div class="formDiv"><input type="radio" name="difficulty" id="baby" value="baby"><label
+                    for="baby">Baby</label></div>
+            <div class="formDiv"><input type="radio" name="difficulty" id="tetris" value="tetris"><label
+                    for="tetris">Tetris</label></div>
+            <div class="formDiv"><input type="radio" name="difficulty" id="fine" value="fine"><label
+                    for="fine">Fine</label></div>
+            <div class="formDiv"><input type="radio" name="difficulty" id="prefire" value="prefire"><label
+                    for="prefire">Prefire</label></div>
+            <div class="formDiv"><input type="radio" name="difficulty" id="rainbolt" value="rainbolt"><label
+                    for="rainbolt">Rainbolt</label></div>
+            <div class="formDiv"><input type="button" value="Change difficulty" onclick="checkDiff()"></button></div>
         </form>
     </div>
 
+    <div class="leaderboard-drop">
+
+        <div class="which-difficulty">
+            <button type="button" class="difficultyLeadBTN" onclick="boardSwitchBaby()">baby</button>
+            <button type="button" class="difficultyLeadBTN" onclick="boardSwitchTetris()">tetris</button>
+            <button type="button" class="difficultyLeadBTN" onclick="boardSwitchFine()">fine</button>
+            <button type="button" class="difficultyLeadBTN" onclick="boardSwitchPrefire()">prefire</button>
+            <button type="button" class="difficultyLeadBTN" onclick="boardSwitchRainbolt()">rainbolt</button>
+        </div>
+
+        <div class="leaderboard">
+            <h1 id="leaderboardTitle">Baby Leaderboard</h1>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Player</th>
+                        <th>Score</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tableBody">
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
 
     <div class="main-shooter">
         <div class="combo-cont">Combo: <span id="combo">0</span> X </div>
@@ -43,7 +99,7 @@
                 <button id="formSubmit" onclick="submitTheForm()">submit to leaderboard</button>
                 <button id="formNoSubmit" onclick="submitTheFormNO() ">dont save this run</button>
             </form>
-            </div>
+        </div>
 
 
         <div class="final-score">Your score: 0 </div>
@@ -67,6 +123,7 @@
 
         </div>
         <div class="shoot-settings">
+            <div id="choosenDiffCont">Difficulty: Baby</div>
         </div>
         <div class="start-shooting">
             <button onclick="startGame()" id="StartGame">START</button>
@@ -74,4 +131,5 @@
     </div>
     <script src="./script.js"></script>
 </body>
+
 </html>

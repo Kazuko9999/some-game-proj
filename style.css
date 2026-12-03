@@ -1,4 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Uncial+Antiqua&display=swap");
+
 @font-face {
   font-family: myFont;
   src: url(GeistMonoNerdFont-Black.otf);
@@ -11,6 +12,7 @@
   font-style: normal;
   font-size: 1em;
 }
+
 body {
   background: #0c0c0c;
   color: white;
@@ -39,6 +41,7 @@ header {
 }
 
 .playing-area {
+  cursor: crosshair;
   margin: auto;
   margin-top: 7em;
   width: 105vh;
@@ -71,18 +74,12 @@ header {
   background-color: black;
   z-index: 1;
 }
+
 .main-shooter {
   position: relative;
 }
 
-#blurContainer {
-  z-index: 1;
-  position: absolute;
-  width: 150%;
-  height: 150%;
-  display: none;
-  background-color: rgba(255, 255, 255, 0.609);
-}
+
 
 .target-inside {
   position: relative;
@@ -169,7 +166,7 @@ header {
   position: fixed;
   top: 14%;
   left: 20%;
-  z-index: 2;
+  z-index: 4;
   border: 5px ridge #000000;
   border-radius: 11px;
 }
@@ -190,28 +187,34 @@ header {
   width: 80%;
   z-index: 30;
 }
+
 #formSubmit,
 #formNoSubmit {
   margin: auto;
   width: 50%;
 }
+
 .actual-settings {
+    backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   display: none;
   background-color: #2a2e3484;
   position: absolute;
   width: 16%;
   left: 83%;
+  z-index: 10;
 }
 
 .disBlock {
-  display: block;
+  display: block !important;
 }
+
 .disNon {
-  display: none;
+  display: none !important;
 }
 
 .settings-form {
-  z-index: 4;
+  z-index: 5;
   margin-left: auto;
   margin-right: 5%;
   align-items: center;
@@ -227,4 +230,69 @@ header {
   display: flex;
   justify-content: space-between;
   flex-direction: row;
+}
+
+
+.shoot-settings{
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  width: 20%;
+  margin: 2rem auto;
+}
+
+
+/*Leaderboard*/
+
+.leaderboard-drop {
+  z-index: 1000;
+  display: none;
+  left: 25%;
+  position: absolute;
+  background-color: rgba(255, 255, 255, 0.5);
+  width: 800px;
+  height: 600px;
+}
+
+.which-difficulty {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.difficultyLeadBTN {
+  font-size: 2vh !important;
+  margin: 1rem;
+  font-size: 4vh;
+}
+
+.leaderboard {
+  width: 32rem;
+  margin: 50px auto;
+  padding: 20px;
+  background: #222222a9;
+  color: white;
+  border-radius: 12px;
+
+}
+
+.leaderboard h1 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 12px;
+  text-align: left;
+}
+
+th {
+  color: #aaa;
+  border-bottom: 2px solid #444;
 }

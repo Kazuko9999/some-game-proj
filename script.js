@@ -1,20 +1,28 @@
 let currentUser = {
     name: "",
-    highCombo: 0,
+    /*  highCombo: 0,*/
     highScore: 0,
-    diff: ""
+    /*diff: ""*/
 }
 
 
 //INITIALIZAZTION
+
+
+let bugs = 0 //IMPORTANT
+
+
 let formNameInp = document.getElementById("inputName")
 let tempCombo = 0
 let tempScore = 0
+let difficulty = "baby"
 
 let saveRunCont = document.querySelector(".popupSaveScore")
 let mainShooterCont = document.querySelector(".main-shooter")
 let settingsCont = document.querySelector(".actual-settings")
 let playCont = document.querySelector(".playing-area")
+let leaderBoardCont = document.getElementsByClassName("leaderboard-drop")[0]
+let difficultyCont = document.getElementById("choosenDiffCont")
 
 let target1 = document.querySelectorAll(".target-out")[0]
 let target2 = document.querySelectorAll(".target-out")[1]
@@ -36,7 +44,7 @@ let targetWhite = document.querySelectorAll(".target-inside")
 let score = 0
 let scoreCont = document.querySelector(".final-score")
 let combo = 0
-let comboInterval = 1000
+let comboInterval = 5000
 let timer
 let timerInterval
 let comboCont = document.getElementById("combo")
@@ -85,8 +93,11 @@ clickDetect()
 //--
 
 //displays the difficulty settings
-function openSettings(){
+function openSettings() {
     settingsCont.classList.toggle("disBlock")
+}
+function openLeaderboard() {
+    leaderBoardCont.classList.toggle("disBlock")
 }
 
 //summons the targets, and resets stats
@@ -190,10 +201,9 @@ function wombo() {
         }
     }, 50)
 }
-
 //when the combo expires resets targets, gives leaderboard form
 function womboExp() {
-    if (combo > tempCombo) { tempCombo = combo }
+    /*if (combo > tempCombo) { tempCombo = combo }*/
     if (score > tempScore) { tempScore = score }
     combo = 0
     comboCont.innerHTML = combo
@@ -206,17 +216,17 @@ function womboExp() {
     comboRemainVis.style.width = "100%"
     comboRemainVis.style.backgroundColor = "limegreen"
     saveRunCont.style.display = "block"
-    
+
 }
 
 //saves the user to localstorage
 function submitTheForm() {
     currentUser.name = formNameInp.value
-    currentUser.highCombo = tempCombo
+    /* currentUser.highCombo = tempCombo*/
     currentUser.highScore = tempScore
     localStorage.setItem("currentUser", JSON.stringify(currentUser))
     saveRunCont.style.display = "none"
-    addPlayer(currentUser.name,currentUser.highScore)
+    addPlayer(currentUser.name, currentUser.highScore)
 
 }
 
@@ -226,30 +236,96 @@ function submitTheFormNO() {
 
 }
 
+//choosing difficulty
+let babyDiff = document.getElementById("baby")
+let tetrisDiff = document.getElementById("tetris")
+let fineDiff = document.getElementById("fine")
+let prefireDiff = document.getElementById("prefire")
+let rainboltDiff = document.getElementById("rainbolt")
+
+/*
+if (babyDiff.checked) {
+    difficulty = "baby"
+}
+else if (tetrisDiff.checked) {
+    difficulty = "tetris"
+}
+else if (fineDiff.checked) {
+    difficulty = "fine"
+}
+else if (prefireDiff.checked) {
+    difficulty = "prefire"
+}
+else if (rainboltDiff.checked) {
+    difficulty = "rainbolt"
+}
+*/
+function checkDiff() {
+    difficulty = babyDiff.checked ? "baby" :
+        tetrisDiff.checked ? "tetris" :
+            fineDiff.checked ? "fine" :
+                prefireDiff.checked ? "prefire" :
+                    rainboltDiff.checked ? "rainbolt" : "default"
+    console.log("Difficulty set to: " + difficulty)
+
+    switch (difficulty) {
+        case "baby":
+            difficultyCont.innerHTML = "Difficulty: Baby"
+            comboInterval = 5000
+            break;
+        case "tetris":
+            difficultyCont.innerHTML = "Difficulty: Tetris"
+            comboInterval = 4000
+            break;
+        case "fine":
+            difficultyCont.innerHTML = "Difficulty: Fine"
+            comboInterval = 2500
+            break;
+        case "prefire":
+            difficultyCont.innerHTML = "Difficulty: Prefire"
+            comboInterval = 1000
+            break;
+        case "rainbolt":
+            difficultyCont.innerHTML = "Difficulty: Rainbolt"
+            comboInterval = 700
+            break;
+        default:
+            break;
+    }
+}
+
+
 
 // creating users with object constructor function
 // leaderboard mukodese
+//not working properly -- working on it boss
+let players;
 
 
-function saveLeaderboard(players){
+function saveLeaderboard() {
     localStorage.setItem("leaderboard", JSON.stringify(players))
 
 }
-function loadLeaderboard(){
-    return JSON.parse(localStorage.getItem("leaderboard")|| "[]" ) 
+function loadLeaderboard() {
+    return JSON.parse(localStorage.getItem("leaderboard") || "[]")
+    //the || "[]" makes it run, even when no items at under "leaderboard"
 
 }
-
-function addPlayer(name,highScore){
-    let players = loadLeaderboard()
+function addPlayer(nev, magasPont) {
+    players = loadLeaderboard()
 
     players.push({
-        name: name,
-        score: highScore,
+        name: nev,
+        score: magasPont,
 
     })
-    saveLeaderboard(players)
+    saveLeaderboard()
 }
 
 
+function leaderboardTest() {
+    for (let i = 0; i < loadLeaderboard().length; i++) {
+        console.log(i)
 
+    }
+}
