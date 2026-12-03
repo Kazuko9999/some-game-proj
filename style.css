@@ -245,13 +245,13 @@ header {
 /*Leaderboard*/
 
 .leaderboard-drop {
-  z-index: 1000;
   display: none;
-  left: 25%;
+  z-index: 1000;
+  left: 20%;
   position: absolute;
   background-color: rgba(255, 255, 255, 0.5);
-  width: 800px;
-  height: 600px;
+  width: 72rem;
+  aspect-ratio: 16/4.5;
 }
 
 .which-difficulty {
@@ -261,9 +261,10 @@ header {
 }
 
 .difficultyLeadBTN {
-  font-size: 2vh !important;
+  font-size: 3vh !important;
   margin: 1rem;
-  font-size: 4vh;
+  padding: 1vh;
+  width: 20rem;
 }
 
 .leaderboard {

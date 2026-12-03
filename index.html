@@ -12,7 +12,7 @@
 <body id="body">
     <header>
         <div class="page-top"> <button class="header-button" id="top"> <a href="#body">BACK TO TOP</a> </button></div>
-        <div class="leaderboard-pull"><button  disabled class="header-button" id="leaderboardBtn" onclick="openLeaderboard()">OPEN
+        <div class="leaderboard-pull"><button class="header-button" id="leaderboardBtn" onclick="openLeaderboard()">OPEN
                 LEADERBOARDS</button></div>
         <div class="settings-popup" style="background-color: #fff;"><button class="header-button" id="open-settings"
                 onclick="openSettings()">OPEN SETTINGS</button></div>
@@ -46,39 +46,25 @@
             <button type="button" class="difficultyLeadBTN" onclick="boardSwitchRainbolt()">rainbolt</button>
         </div>
 
-        <div class="leaderboard">
-            <h1 id="leaderboardTitle">Baby Leaderboard</h1>
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>#</th>
-                        <th>Player</th>
-                        <th>Score</th>
-                    </tr>
-                </thead>
+    <div class="leaderboard">
+        <h1 id="leaderboardTitle">Open a Leaderboard</h1>
 
-                <tbody id="tableBody">
-                    <tr>
-                        <td>1</td>
-                        <td id="posFName" ></td>
-                        <td id="posFScore" ></td>
-                    </tr>
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Player</th>
+                    <th>Score</th>
+                </tr>
+            </thead>
 
-                    <tr>
-                        <td>2</td>
-                        <td id="posSName" ></td>
-                        <td id="posSScore" ></td>
-                    </tr>
+            <tbody id="tableBody">
+            </tbody>
+        </table>
+    </div>
 
-                    <tr>
-                        <td>3</td>
-                        <td id="posTName" ></td>
-                        <td id="posTScore" ></td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
+</div>
     </div>
 
 

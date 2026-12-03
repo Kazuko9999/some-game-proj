@@ -51,6 +51,7 @@ let comboCont = document.getElementById("combo")
 let comboRemainVis = document.querySelector(".combo-progress")
 let hatralevo
 let percent
+let hitSound = new Audio("target_hit.mp3")
 
 //INITIALAZION END
 
@@ -137,6 +138,7 @@ function startGame() {
 
 //re-summons the targets on hit--
 function hit1() {
+    playSound()
     target1LOR = Math.round(Math.random() * 1)
     if (target1LOR == 0) {
         target1Right = Math.floor(Math.random() * 50)
@@ -150,6 +152,7 @@ function hit1() {
     //fadeinTargetReset()
 }
 function hit2() {
+    playSound()
     target2LOR = Math.round(Math.random() * 1)
     if (target2LOR == 0) {
         target2Right = Math.floor(Math.random() * 50)
@@ -163,6 +166,7 @@ function hit2() {
     //fadeinTargetReset()
 }
 function hit3() {
+    playSound()
     target3LOR = Math.round(Math.random() * 1)
     if (target3LOR == 0) {
         target3Right = Math.floor(Math.random() * 50)
@@ -177,6 +181,11 @@ function hit3() {
 }
 //--
 
+// sound on hitting target
+function playSound(){
+    hitSound.currentTime = 0.001
+    hitSound.play()
+}
 
 //limited time combo
 function wombo() {
@@ -228,6 +237,7 @@ function submitTheForm() {
     localStorage.setItem("currentUser", JSON.stringify(currentUser))
     saveRunCont.style.display = "none"
     addPlayer(currentUser.name, currentUser.highScore, currentUser.diff)
+    assessLeaderboard()
 
 }
 
@@ -339,19 +349,23 @@ function leaderboardTest() {
     for (let i = 0; i < loadLeaderboard().length; i++) {
         switch (loadLeaderboard()[i].difficulty) {
             case "baby":
-                babyScores.push(JSON.stringify(loadLeaderboard()[i]))
+                babyScores.push([JSON.stringify(loadLeaderboard()[i].name), parseInt(JSON.stringify(loadLeaderboard()[i].score))])
                 console.log((i + 1) + " " + JSON.stringify(loadLeaderboard()[i]))
                 break;
             case "tetris":
+                tetrisScores.push([JSON.stringify(loadLeaderboard()[i].name), parseInt(JSON.stringify(loadLeaderboard()[i].score))])
                 console.log((i + 1) + " " + JSON.stringify(loadLeaderboard()[i]))
                 break
             case "fine":
+                fineScores.push([JSON.stringify(loadLeaderboard()[i].name), parseInt(JSON.stringify(loadLeaderboard()[i].score))])
                 console.log((i + 1) + " " + JSON.stringify(loadLeaderboard()[i]))
                 break
             case "prefire":
+                prefireScores.push([JSON.stringify(loadLeaderboard()[i].name), parseInt(JSON.stringify(loadLeaderboard()[i].score))])
                 console.log((i + 1) + " " + JSON.stringify(loadLeaderboard()[i]))
                 break
             case "rainbolt":
+                rainboltScores.push([JSON.stringify(loadLeaderboard()[i].name), parseInt(JSON.stringify(loadLeaderboard()[i].score))])
                 console.log((i + 1) + " " + JSON.stringify(loadLeaderboard()[i]))
             default:
                 break;
@@ -359,13 +373,259 @@ function leaderboardTest() {
     }
 }
 
-/* trying to sort this stupid array
-let tempscore
+// trying to sort this stupid array
+// sorting works actually
+
 function sortBabies(){
-    for (let i = 0; i < babyScores.length; i++) {
-        if (babyScores[i].includes(0||1||2||3||4||5||6||7||8||9))
-            tempscore = babyScores[i].includes(0||1||2||3||4||5||6||7||8||9)
+    let temporarySomething = []
+    for (let i = 0; i < babyScores.length; i++) {{
+        for (let j = 0; j < babyScores.length-1; j++)
+            if (babyScores[j][1] < babyScores[j+1][1]){
+                console.log("lefutottam")
+                temporarySomething = babyScores[j]
+                babyScores[j] = babyScores[j+1]
+                babyScores[j+1] = temporarySomething
+            }
+        }
         
     }
 }
-    */
+function sortTetris(){
+    let temporarySomething = []
+    for (let i = 0; i < tetrisScores.length; i++) {{
+        for (let j = 0; j < tetrisScores.length-1; j++)
+            if (tetrisScores[j][1] <tetrisScores[j+1][1]){
+                console.log("lefutottam")
+                temporarySomething =tetrisScores[j]
+               tetrisScores[j] =tetrisScores[j+1]
+               tetrisScores[j+1] = temporarySomething
+            }
+        }
+    }
+}
+function sortFine(){
+    let temporarySomething = []
+    for (let i = 0; i < fineScores.length; i++) {{
+        for (let j = 0; j < fineScores.length-1; j++)
+            if (fineScores[j][1] <fineScores[j+1][1]){
+                console.log("lefutottam")
+                temporarySomething =fineScores[j]
+               fineScores[j] =fineScores[j+1]
+               fineScores[j+1] = temporarySomething
+            }
+        }
+    }
+}
+function sortPrefire(){
+    let temporarySomething = []
+    for (let i = 0; i < prefireScores.length; i++) {{
+        for (let j = 0; j < prefireScores.length-1; j++)
+            if (prefireScores[j][1] <prefireScores[j+1][1]){
+                console.log("lefutottam")
+                temporarySomething =prefireScores[j]
+               prefireScores[j] =prefireScores[j+1]
+               prefireScores[j+1] = temporarySomething
+            }
+        }
+    }
+}
+function sortRainbolt(){
+    let temporarySomething = []
+    for (let i = 0; i < rainboltScores.length; i++) {{
+        for (let j = 0; j < rainboltScores.length-1; j++)
+            if (rainboltScores[j][1] <rainboltScores[j+1][1]){
+                console.log("lefutottam")
+                temporarySomething =rainboltScores[j]
+               rainboltScores[j] =rainboltScores[j+1]
+               rainboltScores[j+1] = temporarySomething
+            }
+        }
+    }
+}
+
+
+
+
+function assessLeaderboard(){
+    /* testing purposes
+    const testPlayers = [
+    // BABY
+    ["AlexMorgan", 1840, "baby"],
+    ["DanielW", 2150, "baby"],
+    ["Kirk", 341, "baby"],
+    ["PeterH", 1630, "baby"],
+    ["OliverJames", 2450, "baby"],
+    ["LucasM", 1980, "baby"],
+    ["EthanBrooks", 1320, "baby"],
+    ["NoahWilliams", 2870, "baby"],
+    ["MasonClark", 1760, "baby"],
+    ["JackThompson", 2210, "baby"],
+    ["RyanMitchell", 950, "baby"],
+    ["ThomasB", 3100, "baby"],
+    ["CharlieD", 1420, "baby"],
+    ["LeoAnderson", 2670, "baby"],
+    ["AdamScott", 1890, "baby"],
+    ["HenryWalker", 2340, "baby"],
+    ["SamWilson", 1150, "baby"],
+    ["BenjaminK", 2950, "baby"],
+    ["OscarMartin", 2050, "baby"],
+    ["NathanHill", 1580, "baby"],
+
+    // TETRIS
+    ["MaxTurner", 1450, "tetris"],
+    ["ChrisEvans", 1280, "tetris"],
+    ["JordanLee", 1820, "tetris"],
+    ["TylerGreen", 950, "tetris"],
+    ["AaronWhite", 2100, "tetris"],
+    ["DavidKing", 1640, "tetris"],
+    ["MatthewHall", 1370, "tetris"],
+    ["JamesYoung", 1950, "tetris"],
+    ["AndrewP", 870, "tetris"],
+    ["BenCarter", 1530, "tetris"],
+    ["DylanMoore", 2250, "tetris"],
+    ["ElliotReed", 1190, "tetris"],
+    ["LukeHarris", 1740, "tetris"],
+    ["ConnorBell", 1020, "tetris"],
+    ["MichaelRoss", 2010, "tetris"],
+    ["JamieFox", 1430, "tetris"],
+    ["PatrickGray", 760, "tetris"],
+    ["ZacharyWood", 1880, "tetris"],
+    ["CalebAdams", 1310, "tetris"],
+    ["FinnCooper", 1590, "tetris"],
+
+    // FINE
+    ["RyanParker", 980, "fine"],
+    ["AlexReynolds", 750, "fine"],
+    ["JackBennett", 1120, "fine"],
+    ["EthanPrice", 640, "fine"],
+    ["LeoFoster", 1350, "fine"],
+    ["DanielWard", 890, "fine"],
+    ["OliverCook", 1050, "fine"],
+    ["NoahBailey", 570, "fine"],
+    ["LucasMurphy", 1230, "fine"],
+    ["MasonKelly", 810, "fine"],
+    ["HenryCollins", 1490, "fine"],
+    ["OscarPowell", 930, "fine"],
+    ["AdamRichardson", 680, "fine"],
+    ["ThomasWood", 1170, "fine"],
+    ["CharlieWatson", 520, "fine"],
+    ["NathanBrooks", 1010, "fine"],
+    ["SamHenderson", 790, "fine"],
+    ["JamesCole", 1280, "fine"],
+    ["MaxRobinson", 860, "fine"],
+    ["BenStewart", 1100, "fine"],
+
+    // PREFIRE
+    ["JordanMills", 720, "prefire"],
+    ["ChrisTaylor", 540, "prefire"],
+    ["AlexFisher", 890, "prefire"],
+    ["TylerBaker", 430, "prefire"],
+    ["DavidMorgan", 960, "prefire"],
+    ["AaronCox", 610, "prefire"],
+    ["LukeHoward", 780, "prefire"],
+    ["MatthewWard", 350, "prefire"],
+    ["ConnorPrice", 850, "prefire"],
+    ["DylanRoss", 490, "prefire"],
+    ["ElliotGray", 1030, "prefire"],
+    ["PatrickHill", 670, "prefire"],
+    ["JamieReed", 390, "prefire"],
+    ["ZacharyBell", 920, "prefire"],
+    ["CalebWood", 580, "prefire"],
+    ["FinnJames", 740, "prefire"],
+    ["MichaelYoung", 460, "prefire"],
+    ["AndrewKing", 810, "prefire"],
+    ["BenTurner", 620, "prefire"],
+    ["NathanScott", 990, "prefire"],
+
+    // RAINBOLT
+    ["RyanMitchell2", 480, "rainbolt"],
+    ["AlexCarter", 320, "rainbolt"],
+    ["JackWilson", 590, "rainbolt"],
+    ["EthanHall", 270, "rainbolt"],
+    ["LeoThompson", 710, "rainbolt"],
+    ["DanielCooper", 410, "rainbolt"],
+    ["OliverHarris", 650, "rainbolt"],
+    ["NoahMartin", 190, "rainbolt"],
+    ["LucasAnderson", 530, "rainbolt"],
+    ["MasonWalker", 360, "rainbolt"],
+    ["HenryClark", 820, "rainbolt"],
+    ["OscarAdams", 440, "rainbolt"],
+    ["AdamBennett", 230, "rainbolt"],
+    ["ThomasGreen", 690, "rainbolt"],
+    ["CharlieMoore", 310, "rainbolt"],
+    ["NathanLee", 560, "rainbolt"],
+    ["SamParker", 380, "rainbolt"],
+    ["JamesMurphy", 750, "rainbolt"],
+    ["MaxCollins", 470, "rainbolt"],
+    ["BenFoster", 610, "rainbolt"]
+    ];
+
+    testPlayers.forEach(player => {
+        addPlayer(player[0], player[1], player[2]);
+    });
+*/
+    
+    leaderboardTest()
+    sortBabies()
+    sortTetris()
+    sortFine()
+    sortPrefire()
+    sortRainbolt()
+}
+/////////////////////////////
+//yt tut clutch, leaderboard using table
+let tableBody;
+let leaderboardTitle;
+let row;
+let positionCell;
+let nameCell;
+let scoreCell
+
+// runs through the given sorted data, and inserts 3 rows and cells accordingly
+function displayLeaderboard(scores, title) {
+    tableBody = document.getElementById("tableBody");
+    leaderboardTitle = document.getElementById("leaderboardTitle");
+    leaderboardTitle.innerHTML = title + " Leaderboard";
+    tableBody.innerHTML = "";
+
+    for (let i = 0; i < 3; i++) {
+
+        row = tableBody.insertRow();
+
+        //place
+        positionCell = row.insertCell();
+        positionCell.textContent = i + 1;
+
+        // name
+        nameCell = row.insertCell();
+
+        //score
+        scoreCell = row.insertCell();
+
+        if (scores[i]) {
+            nameCell.textContent = scores[i][0];
+            scoreCell.textContent = scores[i][1];
+        }
+        else {
+            nameCell.textContent = "---";
+            scoreCell.textContent = "---";
+        }
+    }
+}
+
+// changes which difficulty leaderboard should be loaded
+function boardSwitchBaby() {
+    displayLeaderboard(babyScores, "Baby");
+}
+function boardSwitchTetris() {
+    displayLeaderboard(tetrisScores, "Tetris");
+}
+function boardSwitchFine() {
+    displayLeaderboard(fineScores, "Fine");
+}
+function boardSwitchPrefire() {
+    displayLeaderboard(prefireScores, "Prefire");
+}
+function boardSwitchRainbolt() {
+    displayLeaderboard(rainboltScores, "Rainbolt");
+}
