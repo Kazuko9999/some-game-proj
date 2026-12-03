@@ -346,6 +346,11 @@ let rainboltScores = []
 
 
 function leaderboardTest() {
+     babyScores = [];
+    tetrisScores = [];
+    fineScores = [];
+    prefireScores = [];
+    rainboltScores = [];
     for (let i = 0; i < loadLeaderboard().length; i++) {
         switch (loadLeaderboard()[i].difficulty) {
             case "baby":
@@ -447,124 +452,7 @@ function sortRainbolt(){
 
 
 function assessLeaderboard(){
-    /* testing purposes
-    const testPlayers = [
-    // BABY
-    ["AlexMorgan", 1840, "baby"],
-    ["DanielW", 2150, "baby"],
-    ["Kirk", 341, "baby"],
-    ["PeterH", 1630, "baby"],
-    ["OliverJames", 2450, "baby"],
-    ["LucasM", 1980, "baby"],
-    ["EthanBrooks", 1320, "baby"],
-    ["NoahWilliams", 2870, "baby"],
-    ["MasonClark", 1760, "baby"],
-    ["JackThompson", 2210, "baby"],
-    ["RyanMitchell", 950, "baby"],
-    ["ThomasB", 3100, "baby"],
-    ["CharlieD", 1420, "baby"],
-    ["LeoAnderson", 2670, "baby"],
-    ["AdamScott", 1890, "baby"],
-    ["HenryWalker", 2340, "baby"],
-    ["SamWilson", 1150, "baby"],
-    ["BenjaminK", 2950, "baby"],
-    ["OscarMartin", 2050, "baby"],
-    ["NathanHill", 1580, "baby"],
-
-    // TETRIS
-    ["MaxTurner", 1450, "tetris"],
-    ["ChrisEvans", 1280, "tetris"],
-    ["JordanLee", 1820, "tetris"],
-    ["TylerGreen", 950, "tetris"],
-    ["AaronWhite", 2100, "tetris"],
-    ["DavidKing", 1640, "tetris"],
-    ["MatthewHall", 1370, "tetris"],
-    ["JamesYoung", 1950, "tetris"],
-    ["AndrewP", 870, "tetris"],
-    ["BenCarter", 1530, "tetris"],
-    ["DylanMoore", 2250, "tetris"],
-    ["ElliotReed", 1190, "tetris"],
-    ["LukeHarris", 1740, "tetris"],
-    ["ConnorBell", 1020, "tetris"],
-    ["MichaelRoss", 2010, "tetris"],
-    ["JamieFox", 1430, "tetris"],
-    ["PatrickGray", 760, "tetris"],
-    ["ZacharyWood", 1880, "tetris"],
-    ["CalebAdams", 1310, "tetris"],
-    ["FinnCooper", 1590, "tetris"],
-
-    // FINE
-    ["RyanParker", 980, "fine"],
-    ["AlexReynolds", 750, "fine"],
-    ["JackBennett", 1120, "fine"],
-    ["EthanPrice", 640, "fine"],
-    ["LeoFoster", 1350, "fine"],
-    ["DanielWard", 890, "fine"],
-    ["OliverCook", 1050, "fine"],
-    ["NoahBailey", 570, "fine"],
-    ["LucasMurphy", 1230, "fine"],
-    ["MasonKelly", 810, "fine"],
-    ["HenryCollins", 1490, "fine"],
-    ["OscarPowell", 930, "fine"],
-    ["AdamRichardson", 680, "fine"],
-    ["ThomasWood", 1170, "fine"],
-    ["CharlieWatson", 520, "fine"],
-    ["NathanBrooks", 1010, "fine"],
-    ["SamHenderson", 790, "fine"],
-    ["JamesCole", 1280, "fine"],
-    ["MaxRobinson", 860, "fine"],
-    ["BenStewart", 1100, "fine"],
-
-    // PREFIRE
-    ["JordanMills", 720, "prefire"],
-    ["ChrisTaylor", 540, "prefire"],
-    ["AlexFisher", 890, "prefire"],
-    ["TylerBaker", 430, "prefire"],
-    ["DavidMorgan", 960, "prefire"],
-    ["AaronCox", 610, "prefire"],
-    ["LukeHoward", 780, "prefire"],
-    ["MatthewWard", 350, "prefire"],
-    ["ConnorPrice", 850, "prefire"],
-    ["DylanRoss", 490, "prefire"],
-    ["ElliotGray", 1030, "prefire"],
-    ["PatrickHill", 670, "prefire"],
-    ["JamieReed", 390, "prefire"],
-    ["ZacharyBell", 920, "prefire"],
-    ["CalebWood", 580, "prefire"],
-    ["FinnJames", 740, "prefire"],
-    ["MichaelYoung", 460, "prefire"],
-    ["AndrewKing", 810, "prefire"],
-    ["BenTurner", 620, "prefire"],
-    ["NathanScott", 990, "prefire"],
-
-    // RAINBOLT
-    ["RyanMitchell2", 480, "rainbolt"],
-    ["AlexCarter", 320, "rainbolt"],
-    ["JackWilson", 590, "rainbolt"],
-    ["EthanHall", 270, "rainbolt"],
-    ["LeoThompson", 710, "rainbolt"],
-    ["DanielCooper", 410, "rainbolt"],
-    ["OliverHarris", 650, "rainbolt"],
-    ["NoahMartin", 190, "rainbolt"],
-    ["LucasAnderson", 530, "rainbolt"],
-    ["MasonWalker", 360, "rainbolt"],
-    ["HenryClark", 820, "rainbolt"],
-    ["OscarAdams", 440, "rainbolt"],
-    ["AdamBennett", 230, "rainbolt"],
-    ["ThomasGreen", 690, "rainbolt"],
-    ["CharlieMoore", 310, "rainbolt"],
-    ["NathanLee", 560, "rainbolt"],
-    ["SamParker", 380, "rainbolt"],
-    ["JamesMurphy", 750, "rainbolt"],
-    ["MaxCollins", 470, "rainbolt"],
-    ["BenFoster", 610, "rainbolt"]
-    ];
-
-    testPlayers.forEach(player => {
-        addPlayer(player[0], player[1], player[2]);
-    });
-*/
-    
+   
     leaderboardTest()
     sortBabies()
     sortTetris()
@@ -572,8 +460,9 @@ function assessLeaderboard(){
     sortPrefire()
     sortRainbolt()
 }
+
 /////////////////////////////
-//yt tut clutch, leaderboard using table
+//yt tut clutch, leaderboard using table and expanding it
 let tableBody;
 let leaderboardTitle;
 let row;
