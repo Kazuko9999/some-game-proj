@@ -31,7 +31,7 @@
                     for="prefire">Prefire</label></div>
             <div class="formDiv"><input type="radio" name="difficulty" id="rainbolt" value="rainbolt"><label
                     for="rainbolt">Rainbolt</label></div>
-            <div class="formDiv"><input type="button" value="Change difficulty" onclick="checkDiff()"></button></div>
+            <div class="formDiv"><input type="button"  value="Change difficulty" onclick="checkDiff()"></input></div>
         </form>
     </div>
 
@@ -96,8 +96,8 @@
         <div class="popupSaveScore">
             <form class="saveForm">
                 <input type="text" placeholder="give us a name for this marvelous score" id="inputName" maxlength="128">
-                <button id="formSubmit" onclick="submitTheForm()">submit to leaderboard</button>
-                <button id="formNoSubmit" onclick="submitTheFormNO() ">dont save this run</button>
+                <input type="button"  refresh = "false" id="formSubmit"  value="submit to leaderboard" onclick="submitTheForm()"></input>
+                <input type="button"  refresh = "false" id="formNoSubmit" value="dont save this run"  onclick="submitTheFormNO() "></input>
             </form>
         </div>
 
