@@ -182,7 +182,7 @@ function hit3() {
 //--
 
 // sound on hitting target
-function playSound(){
+function playSound() {
     hitSound.currentTime = 0.001
     hitSound.play()
 }
@@ -213,7 +213,7 @@ function wombo() {
 //when the combo expires resets targets, gives leaderboard form
 function womboExp() {
     /*if (combo > tempCombo) { tempCombo = combo }*/
-    if (score > tempScore) { tempScore = score }
+    tempScore = score
     combo = 0
     comboCont.innerHTML = combo
     scoreCont.innerHTML = 'Your score: ' + score
@@ -319,7 +319,7 @@ function saveLeaderboard() {
 }
 function loadLeaderboard() {
     return JSON.parse(localStorage.getItem("leaderboard") || "[]")
-    
+
     //the || "[]" makes it run, even when no items at under "leaderboard"
 
 }
@@ -346,7 +346,7 @@ let rainboltScores = []
 
 
 function leaderboardTest() {
-     babyScores = [];
+    babyScores = [];
     tetrisScores = [];
     fineScores = [];
     prefireScores = [];
@@ -381,69 +381,74 @@ function leaderboardTest() {
 // trying to sort this stupid array
 // sorting works actually
 
-function sortBabies(){
+function sortBabies() {
     let temporarySomething = []
-    for (let i = 0; i < babyScores.length; i++) {{
-        for (let j = 0; j < babyScores.length-1; j++)
-            if (babyScores[j][1] < babyScores[j+1][1]){
-                console.log("lefutottam")
-                temporarySomething = babyScores[j]
-                babyScores[j] = babyScores[j+1]
-                babyScores[j+1] = temporarySomething
-            }
+    for (let i = 0; i < babyScores.length; i++) {
+        {
+            for (let j = 0; j < babyScores.length - 1; j++)
+                if (babyScores[j][1] < babyScores[j + 1][1]) {
+                    console.log("lefutottam")
+                    temporarySomething = babyScores[j]
+                    babyScores[j] = babyScores[j + 1]
+                    babyScores[j + 1] = temporarySomething
+                }
         }
-        
+
     }
 }
-function sortTetris(){
+function sortTetris() {
     let temporarySomething = []
-    for (let i = 0; i < tetrisScores.length; i++) {{
-        for (let j = 0; j < tetrisScores.length-1; j++)
-            if (tetrisScores[j][1] <tetrisScores[j+1][1]){
-                console.log("lefutottam")
-                temporarySomething =tetrisScores[j]
-               tetrisScores[j] =tetrisScores[j+1]
-               tetrisScores[j+1] = temporarySomething
-            }
-        }
-    }
-}
-function sortFine(){
-    let temporarySomething = []
-    for (let i = 0; i < fineScores.length; i++) {{
-        for (let j = 0; j < fineScores.length-1; j++)
-            if (fineScores[j][1] <fineScores[j+1][1]){
-                console.log("lefutottam")
-                temporarySomething =fineScores[j]
-               fineScores[j] =fineScores[j+1]
-               fineScores[j+1] = temporarySomething
-            }
+    for (let i = 0; i < tetrisScores.length; i++) {
+        {
+            for (let j = 0; j < tetrisScores.length - 1; j++)
+                if (tetrisScores[j][1] < tetrisScores[j + 1][1]) {
+                    console.log("lefutottam")
+                    temporarySomething = tetrisScores[j]
+                    tetrisScores[j] = tetrisScores[j + 1]
+                    tetrisScores[j + 1] = temporarySomething
+                }
         }
     }
 }
-function sortPrefire(){
+function sortFine() {
     let temporarySomething = []
-    for (let i = 0; i < prefireScores.length; i++) {{
-        for (let j = 0; j < prefireScores.length-1; j++)
-            if (prefireScores[j][1] <prefireScores[j+1][1]){
-                console.log("lefutottam")
-                temporarySomething =prefireScores[j]
-               prefireScores[j] =prefireScores[j+1]
-               prefireScores[j+1] = temporarySomething
-            }
+    for (let i = 0; i < fineScores.length; i++) {
+        {
+            for (let j = 0; j < fineScores.length - 1; j++)
+                if (fineScores[j][1] < fineScores[j + 1][1]) {
+                    console.log("lefutottam")
+                    temporarySomething = fineScores[j]
+                    fineScores[j] = fineScores[j + 1]
+                    fineScores[j + 1] = temporarySomething
+                }
         }
     }
 }
-function sortRainbolt(){
+function sortPrefire() {
     let temporarySomething = []
-    for (let i = 0; i < rainboltScores.length; i++) {{
-        for (let j = 0; j < rainboltScores.length-1; j++)
-            if (rainboltScores[j][1] <rainboltScores[j+1][1]){
-                console.log("lefutottam")
-                temporarySomething =rainboltScores[j]
-               rainboltScores[j] =rainboltScores[j+1]
-               rainboltScores[j+1] = temporarySomething
-            }
+    for (let i = 0; i < prefireScores.length; i++) {
+        {
+            for (let j = 0; j < prefireScores.length - 1; j++)
+                if (prefireScores[j][1] < prefireScores[j + 1][1]) {
+                    console.log("lefutottam")
+                    temporarySomething = prefireScores[j]
+                    prefireScores[j] = prefireScores[j + 1]
+                    prefireScores[j + 1] = temporarySomething
+                }
+        }
+    }
+}
+function sortRainbolt() {
+    let temporarySomething = []
+    for (let i = 0; i < rainboltScores.length; i++) {
+        {
+            for (let j = 0; j < rainboltScores.length - 1; j++)
+                if (rainboltScores[j][1] < rainboltScores[j + 1][1]) {
+                    console.log("lefutottam")
+                    temporarySomething = rainboltScores[j]
+                    rainboltScores[j] = rainboltScores[j + 1]
+                    rainboltScores[j + 1] = temporarySomething
+                }
         }
     }
 }
@@ -451,8 +456,8 @@ function sortRainbolt(){
 
 
 
-function assessLeaderboard(){
-   
+function assessLeaderboard() {
+
     leaderboardTest()
     sortBabies()
     sortTetris()
@@ -501,6 +506,7 @@ function displayLeaderboard(scores, title) {
         }
     }
 }
+
 
 // changes which difficulty leaderboard should be loaded
 function boardSwitchBaby() {
