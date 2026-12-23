@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="icon-recolored.png" type="image/x-icon">
+    <title>Some Game</title>
+</head>
+<body id="body">
+    <header>
+        <div class="page-top"><button class="header-button" id="top"><a href="#body">BACK TO TOP</a></button></div>
+        <div class="leaderboard-pull"><button class="header-button" id="leaderboardBtn" onclick="openLeaderboard()">OPEN LEADERBOARDS</button></div>
+        <div class="settings-popup" style="background-color:#fff"><button class="header-button" id="open-settings" onclick="openSettings()">OPEN SETTINGS</button></div>
+    </header>
+
+    <div class="actual-settings">
+        <form action="" class="settings-form">
+            <p>DIFFICULTY</p>
+            <div class="formDiv"><input type="radio" name="difficulty" checked id="baby" value="baby"><label for="baby">Baby</label></div>
+            <div class="formDiv"><input type="radio" name="difficulty" id="tetris" value="tetris"><label for="tetris">Tetris</label></div>
+            <div class="formDiv"><input type="radio" name="difficulty" id="fine" value="fine"><label for="fine">Fine</label></div>
+            <div class="formDiv"><input type="radio" name="difficulty" id="prefire" value="prefire"><label for="prefire">Prefire</label></div>
+            <div class="formDiv"><input type="radio" name="difficulty" id="rainbolt" value="rainbolt"><label for="rainbolt">Rainbolt</label></div>
+            <div class="formDiv"><input type="button" value="Change difficulty" onclick="checkDiff();openSettings()"></div>
+        </form>
+    </div>
+
+    <div class="leaderboard-drop">
+        <div class="which-difficulty">
+            <button type="button" class="difficultyLeadBTN" onclick="boardSwitchBaby()">baby</button>
+            <button type="button" class="difficultyLeadBTN" onclick="boardSwitchTetris()">tetris</button>
+            <button type="button" class="difficultyLeadBTN" onclick="boardSwitchFine()">fine</button>
+            <button type="button" class="difficultyLeadBTN" onclick="boardSwitchPrefire()">prefire</button>
+            <button type="button" class="difficultyLeadBTN" onclick="boardSwitchRainbolt()">rainbolt</button>
+        </div>
+        <div class="leaderboard">
+            <h1 id="leaderboardTitle">Open a Leaderboard</h1>
+            <table>
+                <thead><tr><th>#</th><th>Player</th><th>Score</th></tr></thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="main-shooter">
+        <div class="combo-cont">Combo: <span id="combo">0</span> X</div>
+        <div class="combo-bar"><div class="combo-progress"></div></div>
+        <div class="popupSaveScore">
+            <form class="saveForm">
+                <input type="text" placeholder="give us a name for this marvelous score" id="inputName" maxlength="20" autocomplete="nickname">
+                <input type="button" id="formSubmit" value="submit to leaderboard" onclick="submitTheForm()">
+                <input type="button" id="formNoSubmit" value="dont save this run" onclick="submitTheFormNO()">
+            </form>
+        </div>
+        <div class="final-score">Your score: 0</div>
+        <div class="playing-area">
+            <div class="target-out" style="background-color:#f00"><div class="target-mid" style="background-color:#000"><div class="target-inside" style="background-color:#fff" id="firstTargetff"></div></div></div>
+            <div class="target-out" style="background-color:#f00"><div class="target-mid" style="background-color:#000"><div class="target-inside" style="background-color:#fff" id="secondTargetff"></div></div></div>
+            <div class="target-out" style="background-color:#f00"><div class="target-mid" style="background-color:#000"><div class="target-inside" style="background-color:#fff" id="thirdTargetff"></div></div></div>
+        </div>
+        <div class="shoot-settings"><div id="choosenDiffCont">Difficulty: Baby</div></div>
+        <div class="start-shooting"><button onclick="startGame()" id="StartGame">START</button></div>
+    </div>
+
+    <!-- The original game logic stays unchanged; the bridge replaces only leaderboard actions. -->
+    <script src="./script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./script_supabase.js"></script>
+</body>
+</html>
